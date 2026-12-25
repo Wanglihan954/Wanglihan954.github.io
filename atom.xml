@@ -6,7 +6,7 @@
   <link href="https://20020730.xyz/atom.xml" rel="self"/>
   
   <link href="https://20020730.xyz/"/>
-  <updated>2026-12-23T16:00:00.000Z</updated>
+  <updated>2026-12-25T04:00:00.000Z</updated>
   <id>https://20020730.xyz/</id>
   
   <author>
@@ -15,6 +15,81 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>论文阅读｜UniRTL：面向低照度的多模态跟踪基准</title>
+    <link href="https://20020730.xyz/posts/61bc7a4/"/>
+    <id>https://20020730.xyz/posts/61bc7a4/</id>
+    <published>2026-12-25T04:00:00.000Z</published>
+    <updated>2026-12-25T04:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><p>UniRTL 同时覆盖单目标和多目标跟踪，将场景照度纳入评测，并引入低照度相机作为第三路观测。</p><p><a href="https://doi.org/10.1016/j.patcog.2024.110984">论文出版页</a></p><span id="more"></span><h2 id="1-构建动机与数据组成"><a href="#1-构建动机与数据组成" class="headerlink" title="1. 构建动机与数据组成"></a>1. 构建动机与数据组成</h2><p>常见 RGBT 基准主要评价 SOT。低照度场景往往以挑战属性出现，难以单独比较不同照度下的表现。UniRTL 用实测照度划分低、中、高三个组，在同一平台采集 RGB、TIR 和低照度图像（L2），同时提供 SOT 与 MOT 数据。</p><p><img src="/images/tracking/unirtl/fig2.png" alt="原文 Fig. 2 采集装置和配准" loading="lazy"></p><p>先看采集几何与视场关系，再看配准前后。论文为三路数据构建空间对应关系。L2 是单独的成像来源，因此复现时要明确是 RGB+TIR 双路还是加上 L2。</p><p><img src="/images/tracking/unirtl/table1.png" alt="原文 Table 1 数据集对照" loading="lazy"></p><table><thead><tr><th>子集</th><th align="right">同步场景数</th><th>各场景的观测</th></tr></thead><tbody><tr><td>SOT</td><td align="right">626</td><td>RGB、TIR、L2</td></tr><tr><td>MOT</td><td align="right">50</td><td>RGB、TIR、L2</td></tr></tbody></table><p>合计 676 组视频，超过 158K 个同步帧三元组。原表的 474,288 按三路图像计数，与帧三元组的统计单位不同。</p><h2 id="2-Unismot-基线"><a href="#2-Unismot-基线" class="headerlink" title="2. Unismot 基线"></a>2. Unismot 基线</h2><p><img src="/images/tracking/unirtl/fig5.png" alt="原文 Fig. 5 Unismot 架构" loading="lazy"></p><p>检测器生成候选与表征，数据关联模块维护轨迹。SOT 用首帧目标先验 FTP 约束要跟踪的实例，MOT 需要同时维护多个对象的身份。长时 SOT 引入 Re-ID 匹配找回离开搜索区的对象，MOT 利用低分检测减少轨迹断裂。</p><h2 id="3-实验"><a href="#3-实验" class="headerlink" title="3. 实验"></a>3. 实验</h2><p><img src="/images/tracking/unirtl/table6.png" alt="原文 Table 6 照度分组的 SOT 对比" loading="lazy"></p><p>同一列组内比较 NPR、PR、SR，再观察同一模型跨照度的变化。照度分组还可能伴随场景与对象分布变化，分数差没有直接隔离照度的因果影响。原文 Table 11 和 Table 12 进一步比较单双三路配置与照度的交互。</p><p><img src="/images/tracking/unirtl/fig13.png" alt="原文 Fig. 13 代表性跟踪结果" loading="lazy"></p><p>沿时间轴查看多个预测框与真值的关系。遮挡后能否找回同一个目标，应和普通连续帧的定位表现分别判断。</p><h2 id="4-阅读结论"><a href="#4-阅读结论" class="headerlink" title="4. 阅读结论"></a>4. 阅读结论</h2><p>UniRTL 的特色是实测照度、第三路传感器和双任务协议。与 LasHeR 或 MV-RGBT 比较时，应该列明是否加入 L2、是否配准，以及具体使用哪个子集和指标。</p>]]></content>
+    
+    
+    <summary type="html">UniRTL 同时覆盖单目标和多目标跟踪，将场景照度纳入评测，并引入低照度相机作为第三路观测。</summary>
+    
+    
+    
+    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
+    
+    
+    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
+    
+    <category term="数据集" scheme="https://20020730.xyz/tags/%E6%95%B0%E6%8D%AE%E9%9B%86/"/>
+    
+    <category term="低照度" scheme="https://20020730.xyz/tags/%E4%BD%8E%E7%85%A7%E5%BA%A6/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>论文阅读｜LGFT：面向非配准数据的可学习门控 RGBT 跟踪</title>
+    <link href="https://20020730.xyz/posts/62ac9b5/"/>
+    <id>https://20020730.xyz/posts/62ac9b5/</id>
+    <published>2026-12-25T04:00:00.000Z</published>
+    <updated>2026-12-25T04:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><p>LGFT 用决策级空间对应和轻量门控融合应对未配准输入，并在 RK3588 上验证部署速度。</p><p><a href="https://doi.org/10.3788/AOS251332">论文出版页</a></p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>未配准图像中的同一坐标可能对应不同对象。直接融合局部特征会混入背景。论文还把计算开销纳入设计目标，希望在嵌入式设备上保持较高的跟踪速度。</p><h2 id="2-方法"><a href="#2-方法" class="headerlink" title="2. 方法"></a>2. 方法</h2><p><img src="/images/tracking/gated-unaligned/fig1.png" alt="原文 Fig. 1 LGFT 网络结构" loading="lazy"></p><table><thead><tr><th>模块</th><th>作用</th></tr></thead><tbody><tr><td>DRG</td><td>以决策级空间对应重建两路局部区域之间的关联</td></tr><tr><td>LDG</td><td>学习双模态门控，选择需要参与融合的模态信息</td></tr><tr><td>FLF</td><td>轻量融合局部特征，再由跟踪头做预测</td></tr></tbody></table><p>读图时沿着位置对应和特征融合两条线展开。位置对应降低异地特征混合的风险，门控控制后续交换哪些信息。论文也比较了调整 DRG 顺序后的 LGFT_R。</p><h2 id="3-实验与部署"><a href="#3-实验与部署" class="headerlink" title="3. 实验与部署"></a>3. 实验与部署</h2><p><img src="/images/tracking/gated-unaligned/table1.png" alt="原文 Table 1 四套公开数据上的对比" loading="lazy"></p><p>GTOT、RGBT210、RGBT234、LasHeR 的 AUC&#x2F;P 分别为 74.9&#x2F;90.8、61.4&#x2F;84.2、64.5&#x2F;87.1、52.2&#x2F;64.8。公开基准结果用于观察常规数据下的准确率。原文报告 GPU 135.5 FPS，RK3588 29.6 FPS，速度对应不同设备和执行路径。</p><p><img src="/images/tracking/gated-unaligned/table5.png" alt="原文 Table 5 LasHeR 与自建数据的消融" loading="lazy"></p><p>消融并列两套数据的 AUC&#x2F;P 和 FPS，可以看同一组件在常见基准与未配准条件下的收益是否一致。完整模型在自建数据达到 52.9&#x2F;63.7。</p><p><img src="/images/tracking/gated-unaligned/fig6.png" alt="原文 Fig. 6 自建未配准数据可视化" loading="lazy"></p><p>对照两模态裁剪和边界框，观察明显空间偏移时是否还对应同一目标。自建集展示了作者设备下的效果。换相机基线与视场后，仍需单独评估。</p><h2 id="4-阅读结论"><a href="#4-阅读结论" class="headerlink" title="4. 阅读结论"></a>4. 阅读结论</h2><p>LGFT 适合作为兼顾未配准处理与嵌入式速度的基线。对比时把准确率、设备端吞吐和所用传感器协议一起报告，才能说明代价。</p>]]></content>
+    
+    
+    <summary type="html">LGFT 用决策级空间对应和轻量门控融合应对未配准输入，并在 RK3588 上验证部署速度。</summary>
+    
+    
+    
+    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
+    
+    
+    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
+    
+    <category term="未配准" scheme="https://20020730.xyz/tags/%E6%9C%AA%E9%85%8D%E5%87%86/"/>
+    
+    <category term="模态融合" scheme="https://20020730.xyz/tags/%E6%A8%A1%E6%80%81%E8%9E%8D%E5%90%88/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>论文阅读｜DMCNet：双重门控互条件网络</title>
+    <link href="https://20020730.xyz/posts/634fb81/"/>
+    <id>https://20020730.xyz/posts/634fb81/</id>
+    <published>2026-12-25T04:00:00.000Z</published>
+    <updated>2026-12-25T04:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><p>DMCNet 用一路的判别线索有条件地增强另一路，并在怀疑突然相机运动时触发重采样。</p><p><a href="https://doi.org/10.1109/TNNLS.2022.3157594">论文出版页</a></p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>低质量图像仍可能保留有用的局部目标线索。整路降权会一起丢弃这些区域，直接融合则会传播噪声。DMCNet 用互条件和门控选择可交换的信息。该论文按 Zotero 收录的 2025 卷期归档。</p><h2 id="2-方法"><a href="#2-方法" class="headerlink" title="2. 方法"></a>2. 方法</h2><p><img src="/images/tracking/dmcnet/fig2.png" alt="原文 Fig. 2 DMCNet 整体结构" loading="lazy"></p><p>两路特征经互条件模块更新，再用于判断目标。低置信时，模型依据光流判断是否发生突然相机运动，并在需要时重新采样搜索区域。</p><p><img src="/images/tracking/dmcnet/fig3.png" alt="原文 Fig. 3 双重门控互条件模块" loading="lazy"></p><p>把一路的判别信息作为另一路特征学习的条件。门控检查用于传递的线索以及更新后应保留的内容，两个方向都可发挥作用。模块着眼于有选择地借用弱模态，而不是固定认为某一路更可靠。</p><h2 id="3-实验"><a href="#3-实验" class="headerlink" title="3. 实验"></a>3. 实验</h2><p><img src="/images/tracking/dmcnet/fig6.png" alt="原文 Fig. 6 三套基准的主对比曲线" loading="lazy"></p><p>左列是中心误差阈值下的精度，右列是重叠阈值下的成功率。GTOT、RGBT210、RGBT234 分行呈现。跨行比较要结合不同数据协议与精度阈值。</p><p><img src="/images/tracking/dmcnet/table5.png" alt="原文 Table V 关键组件消融" loading="lazy"></p><p>RGBT234 上完整版 PR&#x2F;SR 为 0.839&#x2F;0.593，移除重采样后为 0.820&#x2F;0.584。GTOT 里两者的 PR&#x2F;SR 同为 0.909&#x2F;0.733。论文指出该数据使用固定相机，重采样触发条件与数据场景有关。</p><p><img src="/images/tracking/dmcnet/fig7.png" alt="原文 Fig. 7 代表性序列" loading="lazy"></p><p>同时看两路成像和各方法跨帧的边界框。图例与时间索引保留，便于检查困难帧后是否继续漂移。</p><h2 id="4-阅读结论"><a href="#4-阅读结论" class="headerlink" title="4. 阅读结论"></a>4. 阅读结论</h2><p>DMCNet 适合与模态可靠性方法对读。可以先问弱模态还保留哪些区域线索，再问发生整体缺帧时需要什么额外机制。</p>]]></content>
+    
+    
+    <summary type="html">DMCNet 用一路的判别线索有条件地增强另一路，并在怀疑突然相机运动时触发重采样。</summary>
+    
+    
+    
+    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
+    
+    
+    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
+    
+    <category term="鲁棒性" scheme="https://20020730.xyz/tags/%E9%B2%81%E6%A3%92%E6%80%A7/"/>
+    
+    <category term="模态融合" scheme="https://20020730.xyz/tags/%E6%A8%A1%E6%80%81%E8%9E%8D%E5%90%88/"/>
+    
+  </entry>
   
   <entry>
     <title>论文阅读｜MambaVT: Spatio-Temporal Contextual Modeling for Robust RGB-T Tracking</title>
@@ -444,85 +519,6 @@
     <category term="跨平台跟踪" scheme="https://20020730.xyz/tags/%E8%B7%A8%E5%B9%B3%E5%8F%B0%E8%B7%9F%E8%B8%AA/"/>
     
     <category term="缺失模态" scheme="https://20020730.xyz/tags/%E7%BC%BA%E5%A4%B1%E6%A8%A1%E6%80%81/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>论文阅读｜TransIST：多尺度注意力跟踪红外小目标</title>
-    <link href="https://20020730.xyz/posts/99a2e153/"/>
-    <id>https://20020730.xyz/posts/99a2e153/</id>
-    <published>2026-10-01T12:39:00.000Z</published>
-    <updated>2026-10-01T15:00:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>本文根据个人阅读笔记整理。图表来自原论文或公开页面，仅用于学习与讨论。</p></blockquote><p><strong>Venue:</strong> Infrared Physics &amp; Technology 2025<br><strong>Paper:</strong> <a href="https://www.sciencedirect.com/science/article/pii/S1350449524005589">原文访问</a>  </p><span id="more"></span><h2 id="TransIST：多尺度注意力跟踪红外小目标"><a href="#TransIST：多尺度注意力跟踪红外小目标" class="headerlink" title="TransIST：多尺度注意力跟踪红外小目标"></a>TransIST：多尺度注意力跟踪红外小目标</h2><p><a href="https://www.sciencedirect.com/science/article/pii/S1350449524005589">出版社页面</a></p><h3 id="Abstract"><a href="#Abstract" class="headerlink" title="Abstract"></a>Abstract</h3><p>**阅读摘要：**复杂天空中的近红外小 UAV 与背景边缘难分，单尺度特征不足。以 MSDA 获取多尺度目标线索，SWF 减轻边缘干扰，EMA 改善训练稳定性。 **证据边界：**近红外单模态；EMA 是训练策略。</p><p>**证据状态：**据出版社/期刊页面；本地无 PDF。</p><h2 id="快速导航"><a href="#快速导航" class="headerlink" title="快速导航"></a>快速导航</h2><ul><li>上方 Zotero 与原文/出版页链接。</li><li>**阅读边界：**近红外单模态；EMA 是训练策略。</li></ul><h2 id="1-Motivation"><a href="#1-Motivation" class="headerlink" title="1. Motivation"></a>1. Motivation</h2><p>**要解决的问题：**复杂天空中的近红外小 UAV 与背景边缘难分，单尺度特征不足。</p><p>**作者的核心思路：**以 MSDA 获取多尺度目标线索，SWF 减轻边缘干扰，EMA 改善训练稳定性。</p><p>**与本专题的关系：**近红外单模态；EMA 是训练策略。因此要区分论文实际验证的任务与可迁移到“未配准 RGBT + tiny-SOT”的假设。</p><h2 id="2-Contributions"><a href="#2-Contributions" class="headerlink" title="2. Contributions"></a>2. Contributions</h2><p>以下是阅读归纳，而非论文原文的贡献编号：</p><ol><li>**MSDA 多尺度空洞注意力：**多尺度空洞注意力提取上下文。</li><li>**SWF 边缘抑制：**side-window filter 减轻强边缘干扰。</li><li>**EMA 训练：**EMA 在训练阶段稳定参数。</li></ol><h2 id="️-3-Method"><a href="#️-3-Method" class="headerlink" title="️ 3. Method"></a>️ 3. Method</h2><h3 id="3-1-Overall-Pipeline"><a href="#3-1-Overall-Pipeline" class="headerlink" title="3.1 Overall Pipeline"></a>3.1 Overall Pipeline</h3><blockquote><p>**原文图。**Elsevier 官方 Figure 2 资源：TransIST 的多尺度空洞注意力模块（MSDA）。</p></blockquote><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig2-msda.jpg" alt="TransIST 原文 Figure 2：MSDA 模块" loading="lazy"></p><h3 id="3-2-Core-Modules"><a href="#3-2-Core-Modules" class="headerlink" title="3.2 Core Modules"></a>3.2 Core Modules</h3><table><thead><tr><th>模块 / 环节</th><th>作用</th><th>信息依据</th></tr></thead><tbody><tr><td>MSDA 多尺度空洞注意力</td><td>多尺度空洞注意力提取上下文</td><td>出版页/摘要</td></tr><tr><td>SWF 边缘抑制</td><td>side-window filter 减轻强边缘干扰</td><td>出版页/摘要</td></tr><tr><td>EMA 训练</td><td>EMA 在训练阶段稳定参数</td><td>出版页/摘要</td></tr></tbody></table><p>Figure 1 给出特征提取、ECA/CFA 融合与预测头之间的关系；Figure 2 解释 MSDA 的滑窗空洞采样；Figure 3 直接对比 SWF 前后的响应图；Figure 4 则说明 EMA 只在训练时更新参数。四图分别回答总体结构、多尺度采样、边缘抑制效果和训练稳定化方式。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-01.jpg" alt="TransIST 原文 Figure 1：总体特征融合与预测流程" loading="lazy"></p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-03.jpg" alt="TransIST 原文 Figure 3：SWF 前后的背景响应" loading="lazy"></p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-04.jpg" alt="TransIST 原文 Figure 4：EMA 训练参数更新" loading="lazy"></p><h3 id="3-3-论文要点与细节"><a href="#3-3-论文要点与细节" class="headerlink" title="3.3 论文要点与细节"></a>3.3 论文要点与细节</h3><p>以下保留原阅读记录中可追溯的具体说明；其中“对本课题的启发”是研究推断，不是论文实验结论。</p><h4 id="方法轮廓"><a href="#方法轮廓" class="headerlink" title="方法轮廓"></a>方法轮廓</h4><p>TransIST 面向复杂天空背景中的近红外小型 UAV。作者在 Transformer 跟踪框架中加入多尺度空洞注意力（MSDA）提取小目标特征，用 side-window filter（SWF）减轻边缘干扰，再以指数移动平均（EMA）改善训练稳定性。论文在公开近红外视频上评估。</p><h3 id="3-4-Paper-↔-Code-Training-Inference"><a href="#3-4-Paper-↔-Code-Training-Inference" class="headerlink" title="3.4 Paper ↔ Code / Training & Inference"></a>3.4 Paper ↔ Code / Training &amp; Inference</h3><p>本次未核验官方代码或运行训练与推理。缺少本地全文，代码路径、公式和超参数均不作推测。</p><h2 id="4-Experiments"><a href="#4-Experiments" class="headerlink" title="4. Experiments"></a>4. Experiments</h2><h3 id="4-1-对比实验"><a href="#4-1-对比实验" class="headerlink" title="4.1 对比实验"></a>4.1 对比实验</h3><p>Figure 12 给出完整 Precision/Success 对比曲线，Figure 13 给出组件变体曲线。前者用于判断总体排名，后者用于判断 MSDA、SWF 与 EMA 的增益是否互补。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-12.jpg" alt="TransIST 原文 Figure 12：近红外 UAV 数据上的方法对比" loading="lazy"></p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-13.jpg" alt="TransIST 原文 Figure 13：模块组合的消融曲线" loading="lazy"></p><h3 id="4-2-定性实验"><a href="#4-2-定性实验" class="headerlink" title="4.2 定性实验"></a>4.2 定性实验</h3><p>Figure 6 展示多个方法在连续帧上的预测框，便于观察低对比、快速运动和强边缘背景中的漂移。红色方法框在这些片段中更贴近目标，但仍需结合对比曲线而不是凭单个片段判断优劣。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/TransIST/fig-06.jpg" alt="TransIST 原文 Figure 6：连续帧定性跟踪对比" loading="lazy"></p><h3 id="4-3-阅读整理表（非原文表）"><a href="#4-3-阅读整理表（非原文表）" class="headerlink" title="4.3 阅读整理表（非原文表）"></a>4.3 阅读整理表（非原文表）</h3><table><thead><tr><th>项目</th><th>已核对的结果或设定</th><th>来源</th></tr></thead><tbody><tr><td>关键证据</td><td>出版社页面可确认三个组件；实验表未核对</td><td>出版页/摘要</td></tr><tr><td>证据限制</td><td>近红外单模态；EMA 是训练策略</td><td>本笔记的任务定位</td></tr></tbody></table><p>**指标口径：**只在同一论文和相同协议内解释数值；不把检测 AP、跟踪 PR/SR、MPR/MSR 或跨论文 FPS 直接混为一谈。</p><h2 id="5-Reproduction"><a href="#5-Reproduction" class="headerlink" title="5. Reproduction"></a>5. Reproduction</h2><p>**状态：未实际复现。**先获取全文，确认结构、训练配置、消融与数据划分，再决定复现。</p><h2 id="6-Critical-Thinking"><a href="#6-Critical-Thinking" class="headerlink" title="6. Critical Thinking"></a>6. Critical Thinking</h2><p>**可迁移价值：**可用作单模态编码器对照；须避免多尺度上下文放大天空背景噪声。</p><p>**局限：**近红外单模态；EMA 是训练策略。</p><h4 id="阅读价值"><a href="#阅读价值" class="headerlink" title="阅读价值"></a>阅读价值</h4><p>它强调微小目标的多尺度上下文与强背景边缘之间的权衡，可为 RGBT tiny-SOT 的单模态编码器提供对照。<strong>EMA 是训练策略</strong>，不是推理阶段的目标运动滤波器；MSDA 也应按原文理解为多尺度空洞注意力，不能混同于可变形注意力。当前缺少本地 PDF，实验表和模型参数尚未核查。</p><h2 id="7-深度阅读标注"><a href="#7-深度阅读标注" class="headerlink" title="7. 深度阅读标注"></a>7. 深度阅读标注</h2><p>已补出版社官方模块图；仍待获取可核验全文后补充完整框架、实验表、公式与页码。</p><h2 id="8-Final-Takeaway"><a href="#8-Final-Takeaway" class="headerlink" title="8. Final Takeaway"></a>8. Final Takeaway</h2><ol><li>**Problem：**复杂天空中的近红外小 UAV 与背景边缘难分，单尺度特征不足。</li><li>**Method：**以 MSDA 获取多尺度目标线索，SWF 减轻边缘干扰，EMA 改善训练稳定性。</li><li>**Result / Evidence：**出版社页面可确认三个组件；实验表未核对。</li></ol><p>**一句话评价：**可用作单模态编码器对照；须避免多尺度上下文放大天空背景噪声。相关技术点尚不能当成已验证的“未配准 + tiny”联合方案。</p>]]></content>
-    
-    
-    <summary type="html">阅读摘要： 复杂天空中的近红外小 UAV 与背景边缘难分，单尺度特征不足。以 MSDA 获取多尺度目标线索，SWF 减轻边缘干扰，EMA 改善训练稳定性。 证据边界： 近红外单模态；EMA 是训练策略。</summary>
-    
-    
-    
-    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    
-    <category term="UAV" scheme="https://20020730.xyz/tags/UAV/"/>
-    
-    <category term="小目标" scheme="https://20020730.xyz/tags/%E5%B0%8F%E7%9B%AE%E6%A0%87/"/>
-    
-    <category term="单目标跟踪" scheme="https://20020730.xyz/tags/%E5%8D%95%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    <category term="近红外" scheme="https://20020730.xyz/tags/%E8%BF%91%E7%BA%A2%E5%A4%96/"/>
-    
-    <category term="Transformer" scheme="https://20020730.xyz/tags/Transformer/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>论文阅读｜三分支多阶段融合：浅层局部信息与深层语义</title>
-    <link href="https://20020730.xyz/posts/6772bf74/"/>
-    <id>https://20020730.xyz/posts/6772bf74/</id>
-    <published>2026-10-01T12:36:00.000Z</published>
-    <updated>2026-10-01T15:00:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>本文根据个人阅读笔记整理。图表来自原论文或公开页面，仅用于学习与讨论。</p></blockquote><p><strong>Venue:</strong> 中国图象图形学报 2026<br><strong>Paper:</strong> <a href="https://www.cjig.cn/en/article/doi/10.11834/jig.250256/">原文访问</a>  </p><span id="more"></span><h2 id="三分支多阶段融合：浅层局部信息与深层语义"><a href="#三分支多阶段融合：浅层局部信息与深层语义" class="headerlink" title="三分支多阶段融合：浅层局部信息与深层语义"></a>三分支多阶段融合：浅层局部信息与深层语义</h2><p><a href="https://www.cjig.cn/en/article/doi/10.11834/jig.250256/">期刊页面</a></p><h3 id="Abstract"><a href="#Abstract" class="headerlink" title="Abstract"></a>Abstract</h3><p>**阅读摘要：**微小目标局部结构在高层下采样和全局注意力中容易被稀释。通过三分支多阶段设计联合浅层 CNN 局部细节和深层 Transformer 语义，CFM 加强相邻 patch 信息。 **证据边界：**缺本地 PDF；不能声称专门解决 tiny-SOT。</p><p>**证据状态：**据出版社/期刊页面；本地无 PDF。</p><h2 id="快速导航"><a href="#快速导航" class="headerlink" title="快速导航"></a>快速导航</h2><ul><li>上方 Zotero 与原文/出版页链接。</li><li>**阅读边界：**缺本地 PDF；不能声称专门解决 tiny-SOT。</li></ul><h2 id="1-Motivation"><a href="#1-Motivation" class="headerlink" title="1. Motivation"></a>1. Motivation</h2><p>**要解决的问题：**微小目标局部结构在高层下采样和全局注意力中容易被稀释。</p><p>**作者的核心思路：**通过三分支多阶段设计联合浅层 CNN 局部细节和深层 Transformer 语义，CFM 加强相邻 patch 信息。</p><p>**与本专题的关系：**缺本地 PDF；不能声称专门解决 tiny-SOT。因此要区分论文实际验证的任务与可迁移到“未配准 RGBT + tiny-SOT”的假设。</p><h2 id="2-Contributions"><a href="#2-Contributions" class="headerlink" title="2. Contributions"></a>2. Contributions</h2><p>以下是阅读归纳，而非论文原文的贡献编号：</p><ol><li>**浅层局部特征：**保留 CNN 浅层局部结构。</li><li>**深层全局语义：**提供 Transformer 深层全局语义。</li><li>**多阶段 CFM 融合：**利用 CFM 整合相邻 patch 的局部特征。</li></ol><h2 id="️-3-Method"><a href="#️-3-Method" class="headerlink" title="️ 3. Method"></a>️ 3. Method</h2><h3 id="3-1-Overall-Pipeline"><a href="#3-1-Overall-Pipeline" class="headerlink" title="3.1 Overall Pipeline"></a>3.1 Overall Pipeline</h3><blockquote><p>**原文图。**论文 Figure 1：MSFT 总体框架，包括 CFM 与 AFEM。</p></blockquote><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@0df6e1a/img/rgbt-notes/Three-branch-Fusion/fig1-framework-clean.png" alt="Three-branch-Fusion 原文 Figure 1：MSFT 框架" loading="lazy"></p><h3 id="3-2-Core-Modules"><a href="#3-2-Core-Modules" class="headerlink" title="3.2 Core Modules"></a>3.2 Core Modules</h3><table><thead><tr><th>模块 / 环节</th><th>作用</th><th>信息依据</th></tr></thead><tbody><tr><td>浅层局部特征</td><td>保留 CNN 浅层局部结构</td><td>出版页/摘要</td></tr><tr><td>深层全局语义</td><td>提供 Transformer 深层全局语义</td><td>出版页/摘要</td></tr><tr><td>多阶段 CFM 融合</td><td>利用 CFM 整合相邻 patch 的局部特征</td><td>出版页/摘要</td></tr></tbody></table><h3 id="3-3-论文要点与细节"><a href="#3-3-论文要点与细节" class="headerlink" title="3.3 论文要点与细节"></a>3.3 论文要点与细节</h3><p>以下保留原阅读记录中可追溯的具体说明；其中“对本课题的启发”是研究推断，不是论文实验结论。</p><h4 id="核心思路"><a href="#核心思路" class="headerlink" title="核心思路"></a>核心思路</h4><p>论文区分 CNN 擅长的浅层局部结构与 Transformer 擅长的深层全局语义，设计三分支、多阶段的 RGB-T 特征增强与融合。期刊摘要介绍了卷积融合模块（CFM）：在相邻 patch 间提取并整合局部特征，以减少注意力机制对局部细节的稀释。</p><h3 id="3-4-Paper-↔-Code-Training-Inference"><a href="#3-4-Paper-↔-Code-Training-Inference" class="headerlink" title="3.4 Paper ↔ Code / Training & Inference"></a>3.4 Paper ↔ Code / Training &amp; Inference</h3><p>本次未核验官方代码或运行训练与推理。缺少本地全文，代码路径、公式和超参数均不作推测。</p><h2 id="4-Experiments"><a href="#4-Experiments" class="headerlink" title="4. Experiments"></a>4. Experiments</h2><h3 id="4-1-原文主结果表"><a href="#4-1-原文主结果表" class="headerlink" title="4.1 原文主结果表"></a>4.1 原文主结果表</h3><p>Table 1 汇总 LasHeR 上的对比结果，用于验证三分支、多阶段融合的总体收益。这里的主结论是通用 RGBT 跟踪性能提升，不能因为定性图中含小目标就改写成专门的 tiny-SOT 结论。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@0df6e1a/img/rgbt-notes/Three-branch-Fusion/tab1-main-results-clean.png" alt="Three-branch-Fusion 原文 Table 1：LasHeR 对比结果" loading="lazy"></p><h3 id="4-2-阅读整理表（非原文表）"><a href="#4-2-阅读整理表（非原文表）" class="headerlink" title="4.2 阅读整理表（非原文表）"></a>4.2 阅读整理表（非原文表）</h3><table><thead><tr><th>项目</th><th>已核对的结果或设定</th><th>来源</th></tr></thead><tbody><tr><td>关键证据</td><td>期刊摘要说明 CFM 设计；完整拓扑与数值未核对</td><td>出版页/摘要</td></tr><tr><td>证据限制</td><td>缺本地 PDF；不能声称专门解决 tiny-SOT</td><td>本笔记的任务定位</td></tr></tbody></table><p>**指标口径：**只在同一论文和相同协议内解释数值；不把检测 AP、跟踪 PR/SR、MPR/MSR 或跨论文 FPS 直接混为一谈。</p><h3 id="4-3-原文消融表"><a href="#4-3-原文消融表" class="headerlink" title="4.3 原文消融表"></a>4.3 原文消融表</h3><p>Table 4 逐项验证三分支框架及融合模块。阅读时应关注浅层局部信息与深层语义是否互补，而不是只记录最佳一行。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@0df6e1a/img/rgbt-notes/Three-branch-Fusion/tab4-ablation-clean.png" alt="Three-branch-Fusion 原文 Table 4：MSFT 模块消融" loading="lazy"></p><h3 id="4-4-定性实验"><a href="#4-4-定性实验" class="headerlink" title="4.4 定性实验"></a>4.4 定性实验</h3><p>Figure 5 比较 MSFT、TBSI、ViPT、BAT 与 CAT。在强曝光、小目标和热交叉序列中，MSFT 的框更接近标注；图中也能看到部分方法发生明显尺度膨胀或漂移，直观支持局部特征保留的必要性。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@0df6e1a/img/rgbt-notes/Three-branch-Fusion/fig5-qualitative-clean.png" alt="Three-branch-Fusion 原文 Figure 5：LasHeR 困难序列的定性对比" loading="lazy"></p><h2 id="5-Reproduction"><a href="#5-Reproduction" class="headerlink" title="5. Reproduction"></a>5. Reproduction</h2><p>**状态：未实际复现。**先获取全文，确认结构、训练配置、消融与数据划分，再决定复现。</p><h2 id="6-Critical-Thinking"><a href="#6-Critical-Thinking" class="headerlink" title="6. Critical Thinking"></a>6. Critical Thinking</h2><p>**可迁移价值：**浅层细节与深层语义协同值得测，但不能据此宣称 tiny 属性已改善。</p><p>**局限：**缺本地 PDF；不能声称专门解决 tiny-SOT。</p><h4 id="与微小目标的关系"><a href="#与微小目标的关系" class="headerlink" title="与微小目标的关系"></a>与微小目标的关系</h4><p>微小目标容易在高层下采样和全局注意力中失去细节，因此保留浅层高分辨率信息有合理动机。但它仍是通用 RGBT 跟踪方法，不能据此声称论文专门解决 tiny-SOT。当前 Zotero 无 PDF，具体三分支拓扑、实验指标和小目标属性收益还需全文核对。</p><h2 id="7-深度阅读标注"><a href="#7-深度阅读标注" class="headerlink" title="7. 深度阅读标注"></a>7. 深度阅读标注</h2><p>已核对期刊官方 PDF，并补方法图、主结果表和模块消融表；尚未导入逐条高亮及公式页码索引。</p><h2 id="8-Final-Takeaway"><a href="#8-Final-Takeaway" class="headerlink" title="8. Final Takeaway"></a>8. Final Takeaway</h2><ol><li>**Problem：**微小目标局部结构在高层下采样和全局注意力中容易被稀释。</li><li>**Method：**通过三分支多阶段设计联合浅层 CNN 局部细节和深层 Transformer 语义，CFM 加强相邻 patch 信息。</li><li>**Result / Evidence：**期刊摘要说明 CFM 设计；完整拓扑与数值未核对。</li></ol><p>**一句话评价：**浅层细节与深层语义协同值得测，但不能据此宣称 tiny 属性已改善。相关技术点尚不能当成已验证的“未配准 + tiny”联合方案。</p>]]></content>
-    
-    
-    <summary type="html">阅读摘要： 微小目标局部结构在高层下采样和全局注意力中容易被稀释。通过三分支多阶段设计联合浅层 CNN 局部细节和深层 Transformer 语义，CFM 加强相邻 patch 信息。 证据边界： 缺本地 PDF；不能声称专门解决 tiny-SOT。</summary>
-    
-    
-    
-    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    
-    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
-    
-    <category term="单目标跟踪" scheme="https://20020730.xyz/tags/%E5%8D%95%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>论文阅读｜STHFT：融合层级相似图的时空 Transformer</title>
-    <link href="https://20020730.xyz/posts/847853c6/"/>
-    <id>https://20020730.xyz/posts/847853c6/</id>
-    <published>2026-10-01T12:33:00.000Z</published>
-    <updated>2026-10-01T15:00:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>本文根据个人阅读笔记整理。图表来自原论文或公开页面，仅用于学习与讨论。</p></blockquote><p><strong>Venue:</strong> ISPRS Journal of Photogrammetry and Remote Sensing 2023<br><strong>Paper:</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0924271623002575">原文访问</a>  </p><span id="more"></span><h2 id="STHFT：融合层级相似图的时空-Transformer"><a href="#STHFT：融合层级相似图的时空-Transformer" class="headerlink" title="STHFT：融合层级相似图的时空 Transformer"></a>STHFT：融合层级相似图的时空 Transformer</h2><p><a href="https://www.sciencedirect.com/science/article/pii/S0924271623002575">出版社页面</a></p><h3 id="Abstract"><a href="#Abstract" class="headerlink" title="Abstract"></a>Abstract</h3><p>**阅读摘要：**单一层的模板/搜索相关图难兼顾 UAV 场景的局部定位和高层判别。构造层级时空相似图，经 Transformer 交互后预测目标框角点。 **证据边界：**未定义 tiny，也不涉及 RGB/TIR 对齐。</p><p>**证据状态：**据出版社/期刊页面；本地无 PDF。</p><h2 id="快速导航"><a href="#快速导航" class="headerlink" title="快速导航"></a>快速导航</h2><ul><li>上方 Zotero 与原文/出版页链接。</li><li>**阅读边界：**未定义 tiny，也不涉及 RGB/TIR 对齐。</li></ul><h2 id="1-Motivation"><a href="#1-Motivation" class="headerlink" title="1. Motivation"></a>1. Motivation</h2><p>**要解决的问题：**单一层的模板/搜索相关图难兼顾 UAV 场景的局部定位和高层判别。</p><p>**作者的核心思路：**构造层级时空相似图，经 Transformer 交互后预测目标框角点。</p><p>**与本专题的关系：**未定义 tiny，也不涉及 RGB/TIR 对齐。因此要区分论文实际验证的任务与可迁移到“未配准 RGBT + tiny-SOT”的假设。</p><h2 id="2-Contributions"><a href="#2-Contributions" class="headerlink" title="2. Contributions"></a>2. Contributions</h2><p>以下是阅读归纳，而非论文原文的贡献编号：</p><ol><li>**层级时空相似图：**由模板与搜索区域构造多层相似图。</li><li>**Transformer 交互：**Transformer 交互融合时空线索。</li><li>**角点预测：**卷积头预测目标框角点。</li></ol><h2 id="️-3-Method"><a href="#️-3-Method" class="headerlink" title="️ 3. Method"></a>️ 3. Method</h2><h3 id="3-1-Overall-Pipeline"><a href="#3-1-Overall-Pipeline" class="headerlink" title="3.1 Overall Pipeline"></a>3.1 Overall Pipeline</h3><p>Figure 1 从模板、搜索区域、多层相似图一直画到 Transformer 与预测头，说明“层级相似图”是主干输入，而不是实验阶段附加的后处理。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-01.jpg" alt="STHFT 原文 Figure 1：总体层级时空跟踪框架" loading="lazy"></p><h3 id="3-2-Core-Modules"><a href="#3-2-Core-Modules" class="headerlink" title="3.2 Core Modules"></a>3.2 Core Modules</h3><table><thead><tr><th>模块 / 环节</th><th>作用</th><th>信息依据</th></tr></thead><tbody><tr><td>层级时空相似图</td><td>由模板与搜索区域构造多层相似图</td><td>出版页/摘要</td></tr><tr><td>Transformer 交互</td><td>Transformer 交互融合时空线索</td><td>出版页/摘要</td></tr><tr><td>角点预测</td><td>卷积头预测目标框角点</td><td>出版页/摘要</td></tr></tbody></table><p>Figure 2 展开 Transformer 内部的相似图交互，Figure 3 展示角点预测头如何从变换后的特征生成左上角和右下角热图。两图分别对应特征建模与最终定位。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-02.jpg" alt="STHFT 原文 Figure 2：层级相似图 Transformer 模块" loading="lazy"></p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-03.jpg" alt="STHFT 原文 Figure 3：角点预测头" loading="lazy"></p><h3 id="3-3-论文要点与细节"><a href="#3-3-论文要点与细节" class="headerlink" title="3.3 论文要点与细节"></a>3.3 论文要点与细节</h3><p>以下保留原阅读记录中可追溯的具体说明；其中“对本课题的启发”是研究推断，不是论文实验结论。</p><h4 id="核心想法"><a href="#核心想法" class="headerlink" title="核心想法"></a>核心想法</h4><p>单一层的模板与搜索图相关响应，在复杂 UAV 场景中可能定位不准；分别使用多个相似图又会增加计算。STHFT 将多层卷积产生的时空层级相似图送入 Transformer，交互融合浅层时空线索与深层语义，然后用简洁的卷积预测框角点。</p><p>出版社摘要报告在 UAV123 和 UAV20L 上评测，相对 DaSiamRPN 的成功率与精度在 UAV123 分别提高 7.3%、6.5%，在 UAV20L 分别提高 10.9%、10.4%。这些是特定对比对象和基准的结果。</p><h3 id="3-4-Paper-↔-Code-Training-Inference"><a href="#3-4-Paper-↔-Code-Training-Inference" class="headerlink" title="3.4 Paper ↔ Code / Training & Inference"></a>3.4 Paper ↔ Code / Training &amp; Inference</h3><p>本次未核验官方代码或运行训练与推理。缺少本地全文，代码路径、公式和超参数均不作推测。</p><h2 id="4-Experiments"><a href="#4-Experiments" class="headerlink" title="4. Experiments"></a>4. Experiments</h2><h3 id="4-1-对比实验"><a href="#4-1-对比实验" class="headerlink" title="4.1 对比实验"></a>4.1 对比实验</h3><p>Figure 4 给出 UAV123 的 Precision/Success 曲线，展示 STHFT 相对 Siamese 与 UAV 跟踪基线的总体排序。曲线覆盖多个定位误差和 IoU 阈值，因此比单个摘要数字更完整。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-04.jpg" alt="STHFT 原文 Figure 4：UAV123 上的 OPE 对比曲线" loading="lazy"></p><h3 id="4-2-定性实验"><a href="#4-2-定性实验" class="headerlink" title="4.2 定性实验"></a>4.2 定性实验</h3><p>Figure 6 比较相似目标、尺度变化和复杂背景序列中的跟踪框。Figure 7 的响应热图进一步显示，层级时空建模后注意区域更集中于目标而非背景干扰。</p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-06.jpg" alt="STHFT 原文 Figure 6：典型困难序列的跟踪框对比" loading="lazy"></p><p><img src="https://cdn.jsdelivr.net/gh/Wanglihan954/Picture-bed@img/img/rgbt-notes/STHFT/fig-07.jpg" alt="STHFT 原文 Figure 7：响应热图可视化" loading="lazy"></p><h3 id="4-3-阅读整理表（非原文表）"><a href="#4-3-阅读整理表（非原文表）" class="headerlink" title="4.3 阅读整理表（非原文表）"></a>4.3 阅读整理表（非原文表）</h3><table><thead><tr><th>项目</th><th>已核对的结果或设定</th><th>来源</th></tr></thead><tbody><tr><td>关键证据</td><td>摘要称相对 DaSiamRPN 在 UAV123 成功率/精度 +7.3/+6.5</td><td>出版页/摘要</td></tr><tr><td>证据限制</td><td>未定义 tiny，也不涉及 RGB/TIR 对齐</td><td>本笔记的任务定位</td></tr></tbody></table><p>**指标口径：**只在同一论文和相同协议内解释数值；不把检测 AP、跟踪 PR/SR、MPR/MSR 或跨论文 FPS 直接混为一谈。</p><h2 id="5-Reproduction"><a href="#5-Reproduction" class="headerlink" title="5. Reproduction"></a>5. Reproduction</h2><p>**状态：未实际复现。**先获取全文，确认结构、训练配置、消融与数据划分，再决定复现。</p><h2 id="6-Critical-Thinking"><a href="#6-Critical-Thinking" class="headerlink" title="6. Critical Thinking"></a>6. Critical Thinking</h2><p>**可迁移价值：**层级相似图可保留定位线索；跨模态弱纹理和偏移下须检验相关图可靠性。</p><p>**局限：**未定义 tiny，也不涉及 RGB/TIR 对齐。</p><h4 id="与-tiny-RGBT-的关系"><a href="#与-tiny-RGBT-的关系" class="headerlink" title="与 tiny RGBT 的关系"></a>与 tiny RGBT 的关系</h4><p>层级相似图能给小目标保留较高分辨率线索，但论文并未专门定义 tiny 目标，也不涉及 RGB/TIR 错位。若迁移，应考察跨模态相似图在弱纹理与位置偏差下是否可靠。</p><h2 id="7-深度阅读标注"><a href="#7-深度阅读标注" class="headerlink" title="7. 深度阅读标注"></a>7. 深度阅读标注</h2><p>已补出版社官方模块图；仍待获取可核验全文后补充完整框架、实验表、公式与页码。</p><h2 id="8-Final-Takeaway"><a href="#8-Final-Takeaway" class="headerlink" title="8. Final Takeaway"></a>8. Final Takeaway</h2><ol><li>**Problem：**单一层的模板/搜索相关图难兼顾 UAV 场景的局部定位和高层判别。</li><li>**Method：**构造层级时空相似图，经 Transformer 交互后预测目标框角点。</li><li>**Result / Evidence：**摘要称相对 DaSiamRPN 在 UAV123 成功率/精度 +7.3/+6.5。</li></ol><p>**一句话评价：**层级相似图可保留定位线索；跨模态弱纹理和偏移下须检验相关图可靠性。相关技术点尚不能当成已验证的“未配准 + tiny”联合方案。</p>]]></content>
-    
-    
-    <summary type="html">阅读摘要： 单一层的模板/搜索相关图难兼顾 UAV 场景的局部定位和高层判别。构造层级时空相似图，经 Transformer 交互后预测目标框角点。 证据边界： 未定义 tiny，也不涉及 RGB/TIR 对齐。</summary>
-    
-    
-    
-    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    
-    <category term="UAV" scheme="https://20020730.xyz/tags/UAV/"/>
-    
-    <category term="RGB" scheme="https://20020730.xyz/tags/RGB/"/>
-    
-    <category term="单目标跟踪" scheme="https://20020730.xyz/tags/%E5%8D%95%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    <category term="Transformer" scheme="https://20020730.xyz/tags/Transformer/"/>
     
   </entry>
   
