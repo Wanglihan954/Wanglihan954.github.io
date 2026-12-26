@@ -44,20 +44,9 @@
     if (!data || !input() || !results()) return;
     const keyword = input().value.trim().toLowerCase();
     if (!keyword) return message('输入关键词，查找文章标题和正文。');
-    const titles = [];
-    const body = [];
-    for (const item of data) {
-      if (item.titleKey.includes(keyword)) titles.push(item);
-      else if (item.contentKey.includes(keyword)) body.push(item);
-    }
-    const matches = titles.concat(body);
+    const matches = data.filter(item => item.title.toLowerCase().includes(keyword) || item.content.toLowerCase().includes(keyword));
     if (!matches.length) return message('没有找到相关文章，试试其他关键词。');
     results().replaceChildren();
-    results().scrollTop = 0;
-    const count = document.createElement('p');
-    count.className = 'search-status';
-    count.textContent = `找到 ${matches.length} 篇文章` + (matches.length > 80 ? '，显示前 80 篇' : '');
-    results().append(count);
     const fragment = document.createDocumentFragment();
     matches.slice(0, 80).forEach(item => {
       const link = document.createElement('a');
@@ -70,7 +59,7 @@
       highlight(title, item.title, keyword);
       const content = document.createElement('div');
       content.className = 'search-result-content';
-      const index = item.contentKey.indexOf(keyword);
+      const index = item.content.toLowerCase().indexOf(keyword);
       const start = Math.max(0, index - 30);
       const end = Math.min(item.content.length, start + Math.max(100, keyword.length + 60));
       highlight(content, (start ? '…' : '') + item.content.slice(start, end) + (end < item.content.length ? '…' : ''), keyword);
@@ -89,18 +78,11 @@
         if (!response.ok) throw new Error('Search index unavailable');
         const xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
         if (xml.querySelector('parsererror')) throw new Error('Invalid search index');
-        const decoder = document.createElement('textarea');
-        data = Array.from(xml.querySelectorAll('entry'), entry => {
-          const title = entry.querySelector('title')?.textContent || '';
-          const text = entry.querySelector('content')?.textContent || '';
-          // Decode entities left by Hexo's striptags format as plain text.
-          decoder.innerHTML = text.replace(/</g, '&lt;');
-          const content = decoder.value.replace(/\s+/g, ' ').trim();
-          return {
-            title, content, titleKey: title.toLowerCase(), contentKey: content.toLowerCase(),
-            url: entry.querySelector('url')?.textContent || '',
-          };
-        });
+        data = Array.from(xml.querySelectorAll('entry'), entry => ({
+          title: entry.querySelector('title')?.textContent || '',
+          content: (entry.querySelector('content')?.textContent || '').replace(/<[^>]+>/g, ''),
+          url: entry.querySelector('url')?.textContent || '',
+        }));
       })();
     }
     try {
@@ -141,11 +123,6 @@
     }
   });
   document.addEventListener('keydown', event => {
-    if (modal()?.hidden && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      window.openMySearch();
-      return;
-    }
     if (!modal() || modal().hidden) return;
     if (event.key === 'Escape') {
       event.preventDefault();
