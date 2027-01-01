@@ -6,7 +6,7 @@
   <link href="https://20020730.xyz/atom.xml" rel="self"/>
   
   <link href="https://20020730.xyz/"/>
-  <updated>2026-12-31T07:58:22.103Z</updated>
+  <updated>2027-01-01T08:25:24.374Z</updated>
   <id>https://20020730.xyz/</id>
   
   <author>
@@ -20,8 +20,8 @@
     <title>Hello World</title>
     <link href="https://20020730.xyz/posts/4a17b156/"/>
     <id>https://20020730.xyz/posts/4a17b156/</id>
-    <published>2026-12-31T07:58:22.103Z</published>
-    <updated>2026-12-31T07:58:22.103Z</updated>
+    <published>2027-01-01T08:25:24.374Z</published>
+    <updated>2027-01-01T08:25:24.374Z</updated>
     
     <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
     
@@ -37,31 +37,6 @@
     
     
     <category term="Hexo" scheme="https://20020730.xyz/tags/Hexo/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>论文阅读｜BeyondFusion：共享潜空间里的红外超分与融合</title>
-    <link href="https://20020730.xyz/posts/82bf8a4/"/>
-    <id>https://20020730.xyz/posts/82bf8a4/</id>
-    <published>2026-12-25T15:06:00.000Z</published>
-    <updated>2026-12-25T15:06:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><p><strong>✨ 导读</strong> · 同一套单步去噪器能读出超分红外与融合图。关键是让两路特征在注意力层跨位置交换。</p><p><strong>作者</strong> · Minchong Chen、Xiaoyun Yuan、Minyu Cao、Jianing Zhang、Jun Zhang、Shuyang Liu、Xiaokang Yang</p><p><strong>论文标题</strong> · BeyondFusion: Self-Aligned Latent Diffusion for Calibration-Free Infrared Super-Resolution and Infrared-Visible Fusion</p><p><a href="https://arxiv.org/abs/2607.24110">论文原文</a></p><span id="more"></span><h2 id="🔍-研究背景"><a href="#🔍-研究背景" class="headerlink" title="🔍 研究背景"></a>🔍 研究背景</h2><p>移动设备上的红外图分辨率低，两路传感器还可能有视场差、视差和采样时间差。直接按同一像素坐标引入 RGB 纹理，可能把边缘补到错误位置。论文用共享去噪器处理两路潜变量，并提供红外超分和融合两个输出。</p><h2 id="🔥-核心贡献"><a href="#🔥-核心贡献" class="headerlink" title="🔥 核心贡献"></a>🔥 核心贡献</h2><p>CMSA 跨模态潜 token 交互、训练侧错位增强、同一骨干支持超分和融合两种读出。</p><h2 id="🛠️-研究方法"><a href="#🛠️-研究方法" class="headerlink" title="🛠️ 研究方法"></a>🛠️ 研究方法</h2><p><img src="/images/multimodal-papers/BeyondFusion/fig1.png" alt="图 1｜框架、CMSA 和错位增强" loading="lazy"></p><p><strong>图 1｜框架、CMSA 和错位增强</strong> · 注意力前合并序列，处理后恢复独立模态布局。</p><ul><li><strong>CMSA。</strong> SD-Turbo 的普通层将两模态作为批次中的独立样本处理。在自注意力层前重排成共享 token 序列，产生跨位置交互；注意力结束后恢复各模态布局。</li><li><strong>错位增强。</strong> 在训练中合成位置和尺度不一致，削弱模型对同坐标对应的依赖。</li><li><strong>双任务读出。</strong> 超分对照高分辨率红外真值，融合使用伪参考及亮度、色度等约束。单步 U-Net 与 VAE 解码器以 LoRA 适配，可分训，也可联合训练。</li></ul><p><a href="https://arxiv.org/html/2607.24110">原文 Fig. 1、实拍 Fig. 4 和 Tables I–VIII</a></p><h2 id="📊-基准与实验"><a href="#📊-基准与实验" class="headerlink" title="📊 基准与实验"></a>📊 基准与实验</h2><p><img src="/images/multimodal-papers/BeyondFusion/table1.png" alt="表 I｜红外超分主对比" loading="lazy"></p><p><strong>表 I｜红外超分主对比</strong> · 超分的像素保真和感知指标并非由同一方法领先。</p><p><img src="/images/multimodal-papers/BeyondFusion/table2.png" alt="表 II｜真实移动采集" loading="lazy"></p><p><strong>表 II｜真实移动采集</strong> · 无参考质量分只能补充判断。</p><p><img src="/images/multimodal-papers/BeyondFusion/fig4.png" alt="图 4｜真实移动采集超分" loading="lazy"></p><p><strong>图 4｜真实移动采集超分</strong> · 看轮廓以及细线是否连续，场景无高分辨率红外真值。</p><p><img src="/images/multimodal-papers/BeyondFusion/table3.png" alt="表 III｜对齐融合与输入红外分辨率" loading="lazy"></p><p><strong>表 III｜对齐融合与输入红外分辨率</strong> · 对照不同源分辨率时，应说明统一的网络输入尺寸。</p><p><img src="/images/multimodal-papers/BeyondFusion/table4.png" alt="表 IV｜错位融合" loading="lazy"></p><p><strong>表 IV｜错位融合</strong> · 同分辨率的横向比较与本方法跨分辨率的比较采用不同口径。</p><p><img src="/images/multimodal-papers/BeyondFusion/fig7.png" alt="图 7｜移动场景融合" loading="lazy"></p><p><strong>图 7｜移动场景融合</strong> · 关注错位造成的重影和热目标轮廓。</p><p><img src="/images/multimodal-papers/BeyondFusion/table5.png" alt="表 V｜分训与联训" loading="lazy"></p><p><strong>表 V｜分训与联训</strong> · 共享模型换来统一读出，超分指标相应回落。</p><p><img src="/images/multimodal-papers/BeyondFusion/table6.png" alt="表 VI｜行人检测" loading="lazy"></p><p><strong>表 VI｜行人检测</strong> · 分别读对齐组与错位低分辨率组。</p><table><thead><tr><th>设置</th><th align="right">PSNR ↑</th><th align="right">SSIM ↑</th><th align="right">LPIPS ↓</th></tr></thead><tbody><tr><td>CoRPLE</td><td align="right">30.47</td><td align="right">0.8642</td><td align="right">0.3206</td></tr><tr><td>BeyondFusion 分训</td><td align="right">30.38</td><td align="right">0.8638</td><td align="right">0.1658</td></tr><tr><td>BeyondFusion 联训</td><td align="right">29.88</td><td align="right">0.8570</td><td align="right">0.1884</td></tr></tbody></table><p>CoRPLE 行来自 Table I，联训行来自 Table V。联训统一了交付过程，但三个超分指标都比该方法分训版退步。另有 80 场景、200 对移动实拍无高分辨率红外真值，主要结合定性图和无参考指标解释。64×64 红外错位组的零样本行人检测中，Grounded-SAM 的 <a href="mailto:&#109;&#x41;&#80;&#x40;&#x30;&#x2e;&#53;">mAP@0.5</a> 为 0.8075，C-OPDR 对照为 0.7260。</p><h2 id="🧪-消融实验"><a href="#🧪-消融实验" class="headerlink" title="🧪 消融实验"></a>🧪 消融实验</h2><p><img src="/images/multimodal-papers/BeyondFusion/table7.png" alt="表 VII｜超分消融" loading="lazy"></p><p><strong>表 VII｜超分消融</strong> · 有无 MA 与替换 CMSA 的结果要逐指标比较。</p><p><img src="/images/multimodal-papers/BeyondFusion/table8.png" alt="表 VIII｜融合消融" loading="lazy"></p><p><strong>表 VIII｜融合消融</strong> · 错位增强改善结构相关分数，其他指标存在取舍。</p><h2 id="✨-总结与我的理解"><a href="#✨-总结与我的理解" class="headerlink" title="✨ 总结与我的理解"></a>✨ 总结与我的理解</h2><p>生成的细节要按证据来源区分：红外传感器提供热响应，RGB 能提供结构参考，模型先验会补充两者都未分辨的纹理。实拍没有真值时，应优先检查新增边缘是否与两路输入一致，再看无参考分数。</p>]]></content>
-    
-    
-    <summary type="html">同一套单步去噪器能读出超分红外与融合图。关键是让两路特征在注意力层跨位置交换。</summary>
-    
-    
-    
-    <category term="多模态" scheme="https://20020730.xyz/categories/%E5%A4%9A%E6%A8%A1%E6%80%81/"/>
-    
-    
-    <category term="红外超分" scheme="https://20020730.xyz/tags/%E7%BA%A2%E5%A4%96%E8%B6%85%E5%88%86/"/>
-    
-    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
-    
-    <category term="扩散模型" scheme="https://20020730.xyz/tags/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"/>
     
   </entry>
   
@@ -91,6 +66,31 @@
   </entry>
   
   <entry>
+    <title>论文阅读｜BeyondFusion：共享潜空间里的红外超分与融合</title>
+    <link href="https://20020730.xyz/posts/82bf8a4/"/>
+    <id>https://20020730.xyz/posts/82bf8a4/</id>
+    <published>2026-12-25T15:06:00.000Z</published>
+    <updated>2026-12-25T15:06:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><p><strong>✨ 导读</strong> · 同一套单步去噪器能读出超分红外与融合图。关键是让两路特征在注意力层跨位置交换。</p><p><strong>作者</strong> · Minchong Chen、Xiaoyun Yuan、Minyu Cao、Jianing Zhang、Jun Zhang、Shuyang Liu、Xiaokang Yang</p><p><strong>论文标题</strong> · BeyondFusion: Self-Aligned Latent Diffusion for Calibration-Free Infrared Super-Resolution and Infrared-Visible Fusion</p><p><a href="https://arxiv.org/abs/2607.24110">论文原文</a></p><span id="more"></span><h2 id="🔍-研究背景"><a href="#🔍-研究背景" class="headerlink" title="🔍 研究背景"></a>🔍 研究背景</h2><p>移动设备上的红外图分辨率低，两路传感器还可能有视场差、视差和采样时间差。直接按同一像素坐标引入 RGB 纹理，可能把边缘补到错误位置。论文用共享去噪器处理两路潜变量，并提供红外超分和融合两个输出。</p><h2 id="🔥-核心贡献"><a href="#🔥-核心贡献" class="headerlink" title="🔥 核心贡献"></a>🔥 核心贡献</h2><p>CMSA 跨模态潜 token 交互、训练侧错位增强、同一骨干支持超分和融合两种读出。</p><h2 id="🛠️-研究方法"><a href="#🛠️-研究方法" class="headerlink" title="🛠️ 研究方法"></a>🛠️ 研究方法</h2><p><img src="/images/multimodal-papers/BeyondFusion/fig1.png" alt="图 1｜框架、CMSA 和错位增强" loading="lazy"></p><p><strong>图 1｜框架、CMSA 和错位增强</strong> · 注意力前合并序列，处理后恢复独立模态布局。</p><ul><li><strong>CMSA。</strong> SD-Turbo 的普通层将两模态作为批次中的独立样本处理。在自注意力层前重排成共享 token 序列，产生跨位置交互；注意力结束后恢复各模态布局。</li><li><strong>错位增强。</strong> 在训练中合成位置和尺度不一致，削弱模型对同坐标对应的依赖。</li><li><strong>双任务读出。</strong> 超分对照高分辨率红外真值，融合使用伪参考及亮度、色度等约束。单步 U-Net 与 VAE 解码器以 LoRA 适配，可分训，也可联合训练。</li></ul><p><a href="https://arxiv.org/html/2607.24110">原文 Fig. 1、实拍 Fig. 4 和 Tables I–VIII</a></p><h2 id="📊-基准与实验"><a href="#📊-基准与实验" class="headerlink" title="📊 基准与实验"></a>📊 基准与实验</h2><p><img src="/images/multimodal-papers/BeyondFusion/table1.png" alt="表 I｜红外超分主对比" loading="lazy"></p><p><strong>表 I｜红外超分主对比</strong> · 超分的像素保真和感知指标并非由同一方法领先。</p><p><img src="/images/multimodal-papers/BeyondFusion/table2.png" alt="表 II｜真实移动采集" loading="lazy"></p><p><strong>表 II｜真实移动采集</strong> · 无参考质量分只能补充判断。</p><p><img src="/images/multimodal-papers/BeyondFusion/fig4.png" alt="图 4｜真实移动采集超分" loading="lazy"></p><p><strong>图 4｜真实移动采集超分</strong> · 看轮廓以及细线是否连续，场景无高分辨率红外真值。</p><p><img src="/images/multimodal-papers/BeyondFusion/table3.png" alt="表 III｜对齐融合与输入红外分辨率" loading="lazy"></p><p><strong>表 III｜对齐融合与输入红外分辨率</strong> · 对照不同源分辨率时，应说明统一的网络输入尺寸。</p><p><img src="/images/multimodal-papers/BeyondFusion/table4.png" alt="表 IV｜错位融合" loading="lazy"></p><p><strong>表 IV｜错位融合</strong> · 同分辨率的横向比较与本方法跨分辨率的比较采用不同口径。</p><p><img src="/images/multimodal-papers/BeyondFusion/fig7.png" alt="图 7｜移动场景融合" loading="lazy"></p><p><strong>图 7｜移动场景融合</strong> · 关注错位造成的重影和热目标轮廓。</p><p><img src="/images/multimodal-papers/BeyondFusion/table5.png" alt="表 V｜分训与联训" loading="lazy"></p><p><strong>表 V｜分训与联训</strong> · 共享模型换来统一读出，超分指标相应回落。</p><p><img src="/images/multimodal-papers/BeyondFusion/table6.png" alt="表 VI｜行人检测" loading="lazy"></p><p><strong>表 VI｜行人检测</strong> · 分别读对齐组与错位低分辨率组。</p><table><thead><tr><th>设置</th><th align="right">PSNR ↑</th><th align="right">SSIM ↑</th><th align="right">LPIPS ↓</th></tr></thead><tbody><tr><td>CoRPLE</td><td align="right">30.47</td><td align="right">0.8642</td><td align="right">0.3206</td></tr><tr><td>BeyondFusion 分训</td><td align="right">30.38</td><td align="right">0.8638</td><td align="right">0.1658</td></tr><tr><td>BeyondFusion 联训</td><td align="right">29.88</td><td align="right">0.8570</td><td align="right">0.1884</td></tr></tbody></table><p>CoRPLE 行来自 Table I，联训行来自 Table V。联训统一了交付过程，但三个超分指标都比该方法分训版退步。另有 80 场景、200 对移动实拍无高分辨率红外真值，主要结合定性图和无参考指标解释。64×64 红外错位组的零样本行人检测中，Grounded-SAM 的 <a href="mailto:&#109;&#65;&#x50;&#64;&#x30;&#x2e;&#x35;">mAP@0.5</a> 为 0.8075，C-OPDR 对照为 0.7260。</p><h2 id="🧪-消融实验"><a href="#🧪-消融实验" class="headerlink" title="🧪 消融实验"></a>🧪 消融实验</h2><p><img src="/images/multimodal-papers/BeyondFusion/table7.png" alt="表 VII｜超分消融" loading="lazy"></p><p><strong>表 VII｜超分消融</strong> · 有无 MA 与替换 CMSA 的结果要逐指标比较。</p><p><img src="/images/multimodal-papers/BeyondFusion/table8.png" alt="表 VIII｜融合消融" loading="lazy"></p><p><strong>表 VIII｜融合消融</strong> · 错位增强改善结构相关分数，其他指标存在取舍。</p><h2 id="✨-总结与我的理解"><a href="#✨-总结与我的理解" class="headerlink" title="✨ 总结与我的理解"></a>✨ 总结与我的理解</h2><p>生成的细节要按证据来源区分：红外传感器提供热响应，RGB 能提供结构参考，模型先验会补充两者都未分辨的纹理。实拍没有真值时，应优先检查新增边缘是否与两路输入一致，再看无参考分数。</p>]]></content>
+    
+    
+    <summary type="html">同一套单步去噪器能读出超分红外与融合图。关键是让两路特征在注意力层跨位置交换。</summary>
+    
+    
+    
+    <category term="多模态" scheme="https://20020730.xyz/categories/%E5%A4%9A%E6%A8%A1%E6%80%81/"/>
+    
+    
+    <category term="红外超分" scheme="https://20020730.xyz/tags/%E7%BA%A2%E5%A4%96%E8%B6%85%E5%88%86/"/>
+    
+    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
+    
+    <category term="扩散模型" scheme="https://20020730.xyz/tags/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
     <title>论文阅读｜GenRF：生成式先验驱动的无预配准图像融合</title>
     <link href="https://20020730.xyz/posts/83e6b17/"/>
     <id>https://20020730.xyz/posts/83e6b17/</id>
@@ -107,9 +107,9 @@
     <category term="多模态" scheme="https://20020730.xyz/categories/%E5%A4%9A%E6%A8%A1%E6%80%81/"/>
     
     
-    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
-    
     <category term="未配准" scheme="https://20020730.xyz/tags/%E6%9C%AA%E9%85%8D%E5%87%86/"/>
+    
+    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
     
     <category term="生成模型" scheme="https://20020730.xyz/tags/%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/"/>
     
@@ -132,9 +132,9 @@
     <category term="多模态" scheme="https://20020730.xyz/categories/%E5%A4%9A%E6%A8%A1%E6%80%81/"/>
     
     
-    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
-    
     <category term="未配准" scheme="https://20020730.xyz/tags/%E6%9C%AA%E9%85%8D%E5%87%86/"/>
+    
+    <category term="图像融合" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E8%9E%8D%E5%90%88/"/>
     
     <category term="图像配准" scheme="https://20020730.xyz/tags/%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/"/>
     
@@ -416,6 +416,31 @@
   </entry>
   
   <entry>
+    <title>论文阅读｜MambaVT: Spatio-Temporal Contextual Modeling for Robust RGB-T Tracking</title>
+    <link href="https://20020730.xyz/posts/b36f27d/"/>
+    <id>https://20020730.xyz/posts/b36f27d/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><h2 id="论文信息"><a href="#论文信息" class="headerlink" title="论文信息"></a>论文信息</h2><p><strong>作者</strong> · Simiao Lai, Chang Liu, Jiawen Zhu, Ben Kang, Yang Liu, Dong Wang, Huchuan Lu</p><p><strong>Venue</strong> · IEEE Transactions on Circuits and Systems for Video Technology 2025</p><ul><li><a href="https://doi.org/10.1109/TCSVT.2025.3557992">论文出版页</a></li><li><a href="https://github.com/laisimiao/MambaVT">作者代码与结果</a></li></ul><p>MambaVT 用 Vision Mamba 编码多帧 RGB–T 模板、当前搜索区域及近期历史框，同时建模长期外观和短期运动。论文在多套 RGB–T 数据上比较跟踪质量、模型大小与速度，并分析运动提示在困难场景下的效果。</p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>单帧模板匹配在外观变化时可能拿着过时的模板找目标，也难利用运动趋势区分外观相似的邻近对象。论文把过去的信息分成两类，较远帧提供不同外观，近帧坐标提供局部运动线索。</p><h2 id="2-核心贡献"><a href="#2-核心贡献" class="headerlink" title="2. 核心贡献"></a>2. 核心贡献</h2><ol><li>长距离跨帧模板集成，让外观建模利用多时刻的双模态图像。</li><li>用近期历史框的坐标提示补足短期运动线索。</li><li>在双向 Mamba 中统一处理视觉 token 和坐标 token，并比较不同扫描、采样和序列组织方式。</li></ol><h2 id="3-方法"><a href="#3-方法" class="headerlink" title="3. 方法"></a>3. 方法</h2><p><img src="/images/tracking/mambavt/fig2.png" alt="原文 Fig. 2 MambaVT 整体架构" loading="lazy"></p><p><strong>Fig. 2。</strong> 多帧模板与当前搜索区域经过 patch embedding，历史框经过坐标嵌入。视觉和位置序列一起送入双向 Mamba，搜索区域的输出供定位头使用。双向扫描作用于当前输入序列，历史提示来自已处理帧。</p><table><thead><tr><th>时间信息</th><th>来源</th><th>作用与边界</th></tr></thead><tbody><tr><td>长期外观</td><td>多个时刻的双模态模板图像</td><td>帮助适应视角、形态和照明变化；错误模板可能进入记忆</td></tr><tr><td>短期运动</td><td>近期预测框的相对坐标</td><td>对短期位置变化提供约束；连续错框会污染运动提示</td></tr></tbody></table><p>作者采用分阶段训练，先让模型学习多模板视觉匹配，再接入历史坐标提示。原文第二阶段使用前 7 帧相对坐标，跟踪时以队列维护近期预测位置。</p><h2 id="4-实验"><a href="#4-实验" class="headerlink" title="4. 实验"></a>4. 实验</h2><p><img src="/images/tracking/mambavt/table1.png" alt="原文 Table I 四个基准主对比" loading="lazy"></p><p><strong>Table I。</strong> 同时比较精度、参数量和速度。MambaVT-M 在 GTOT 上达到 95.2% PR 和 78.6% SR，较小的 MambaVT-S 保持超过 45 FPS。不同数据集和设备下的 FPS 应按原表标注解释，不能直接归因于骨干差异。</p><p><img src="/images/tracking/mambavt/table3.png" alt="原文 Table III 模板数量和坐标长度" loading="lazy"></p><p><strong>Table III。</strong> 左右分别改变模板帧数和历史坐标数。LasHeR 的坐标长度从 3 增至 7 时，SR 从 56.7 到 57.5；延长至 63 时为 56.5。这个对照反映更长的运动历史可能带入过时位置。</p><p><img src="/images/tracking/mambavt/fig6.png" alt="原文 Fig. 6 运动提示定性结果与失败案例" loading="lazy"></p><p><strong>Fig. 6。</strong> 上部对照加运动提示前后，下部展示 Frame Loss 与 Hyaline Occlusion 等失败。连续有效的预测历史能帮助下一帧定位，一旦队列积累错误，位置提示也会跟着不可靠。</p><h2 id="5-阅读结论"><a href="#5-阅读结论" class="headerlink" title="5. 阅读结论"></a>5. 阅读结论</h2><p>MambaVT 适合做时序特征基线。复现实验可以分别关闭多模板与历史坐标，观察外观变化和快速位移子集，再记录精度与吞吐。与具备显式失准处理的跟踪器比较时需要对齐数据协议。</p>]]></content>
+    
+    
+    <summary type="html">MambaVT 用 Vision Mamba 编码多帧 RGB–T 模板、当前搜索区域及近期历史框，同时建模长期外观和短期运动。论文在多套 RGB–T 数据上比较跟踪质量、模型大小与速度，并分析运动提示在困难场景下的效果。</summary>
+    
+    
+    
+    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
+    
+    
+    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
+    
+    <category term="Mamba" scheme="https://20020730.xyz/tags/Mamba/"/>
+    
+    <category term="时序建模" scheme="https://20020730.xyz/tags/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"/>
+    
+  </entry>
+  
+  <entry>
     <title>论文阅读｜IAMTrack: Interframe Appearance and Modality Tokens Propagation with Temporal Modeling for RGBT Tracking</title>
     <link href="https://20020730.xyz/posts/f479a61/"/>
     <id>https://20020730.xyz/posts/f479a61/</id>
@@ -441,16 +466,16 @@
   </entry>
   
   <entry>
-    <title>论文阅读｜MambaVT: Spatio-Temporal Contextual Modeling for Robust RGB-T Tracking</title>
-    <link href="https://20020730.xyz/posts/b36f27d/"/>
-    <id>https://20020730.xyz/posts/b36f27d/</id>
+    <title>论文阅读｜OCTA-SOT: Online Cross-Modal Trajectory Adjustment for RGBT Anti-UAV Single Object Tracking under Spatio-Temporal Misalignment</title>
+    <link href="https://20020730.xyz/posts/a45c9e1/"/>
+    <id>https://20020730.xyz/posts/a45c9e1/</id>
     <published>2026-12-24T00:00:00.000Z</published>
     <updated>2026-12-24T00:00:00.000Z</updated>
     
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><h2 id="论文信息"><a href="#论文信息" class="headerlink" title="论文信息"></a>论文信息</h2><p><strong>作者</strong> · Simiao Lai, Chang Liu, Jiawen Zhu, Ben Kang, Yang Liu, Dong Wang, Huchuan Lu</p><p><strong>Venue</strong> · IEEE Transactions on Circuits and Systems for Video Technology 2025</p><ul><li><a href="https://doi.org/10.1109/TCSVT.2025.3557992">论文出版页</a></li><li><a href="https://github.com/laisimiao/MambaVT">作者代码与结果</a></li></ul><p>MambaVT 用 Vision Mamba 编码多帧 RGB–T 模板、当前搜索区域及近期历史框，同时建模长期外观和短期运动。论文在多套 RGB–T 数据上比较跟踪质量、模型大小与速度，并分析运动提示在困难场景下的效果。</p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>单帧模板匹配在外观变化时可能拿着过时的模板找目标，也难利用运动趋势区分外观相似的邻近对象。论文把过去的信息分成两类，较远帧提供不同外观，近帧坐标提供局部运动线索。</p><h2 id="2-核心贡献"><a href="#2-核心贡献" class="headerlink" title="2. 核心贡献"></a>2. 核心贡献</h2><ol><li>长距离跨帧模板集成，让外观建模利用多时刻的双模态图像。</li><li>用近期历史框的坐标提示补足短期运动线索。</li><li>在双向 Mamba 中统一处理视觉 token 和坐标 token，并比较不同扫描、采样和序列组织方式。</li></ol><h2 id="3-方法"><a href="#3-方法" class="headerlink" title="3. 方法"></a>3. 方法</h2><p><img src="/images/tracking/mambavt/fig2.png" alt="原文 Fig. 2 MambaVT 整体架构" loading="lazy"></p><p><strong>Fig. 2。</strong> 多帧模板与当前搜索区域经过 patch embedding，历史框经过坐标嵌入。视觉和位置序列一起送入双向 Mamba，搜索区域的输出供定位头使用。双向扫描作用于当前输入序列，历史提示来自已处理帧。</p><table><thead><tr><th>时间信息</th><th>来源</th><th>作用与边界</th></tr></thead><tbody><tr><td>长期外观</td><td>多个时刻的双模态模板图像</td><td>帮助适应视角、形态和照明变化；错误模板可能进入记忆</td></tr><tr><td>短期运动</td><td>近期预测框的相对坐标</td><td>对短期位置变化提供约束；连续错框会污染运动提示</td></tr></tbody></table><p>作者采用分阶段训练，先让模型学习多模板视觉匹配，再接入历史坐标提示。原文第二阶段使用前 7 帧相对坐标，跟踪时以队列维护近期预测位置。</p><h2 id="4-实验"><a href="#4-实验" class="headerlink" title="4. 实验"></a>4. 实验</h2><p><img src="/images/tracking/mambavt/table1.png" alt="原文 Table I 四个基准主对比" loading="lazy"></p><p><strong>Table I。</strong> 同时比较精度、参数量和速度。MambaVT-M 在 GTOT 上达到 95.2% PR 和 78.6% SR，较小的 MambaVT-S 保持超过 45 FPS。不同数据集和设备下的 FPS 应按原表标注解释，不能直接归因于骨干差异。</p><p><img src="/images/tracking/mambavt/table3.png" alt="原文 Table III 模板数量和坐标长度" loading="lazy"></p><p><strong>Table III。</strong> 左右分别改变模板帧数和历史坐标数。LasHeR 的坐标长度从 3 增至 7 时，SR 从 56.7 到 57.5；延长至 63 时为 56.5。这个对照反映更长的运动历史可能带入过时位置。</p><p><img src="/images/tracking/mambavt/fig6.png" alt="原文 Fig. 6 运动提示定性结果与失败案例" loading="lazy"></p><p><strong>Fig. 6。</strong> 上部对照加运动提示前后，下部展示 Frame Loss 与 Hyaline Occlusion 等失败。连续有效的预测历史能帮助下一帧定位，一旦队列积累错误，位置提示也会跟着不可靠。</p><h2 id="5-阅读结论"><a href="#5-阅读结论" class="headerlink" title="5. 阅读结论"></a>5. 阅读结论</h2><p>MambaVT 适合做时序特征基线。复现实验可以分别关闭多模板与历史坐标，观察外观变化和快速位移子集，再记录精度与吞吐。与具备显式失准处理的跟踪器比较时需要对齐数据协议。</p>]]></content>
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><h2 id="论文信息"><a href="#论文信息" class="headerlink" title="论文信息"></a>论文信息</h2><p><strong>作者</strong> · Xiaokang Liu, Qi Jia, Jinrui Wang, Chengzhou Li, Yu Liu, Weimin Wang</p><p><strong>Venue</strong> · Springer 2026</p><ul><li><a href="https://doi.org/10.1007/978-3-032-37335-9_17">论文出版页</a></li></ul><p>OCTA-SOT 研究可见光和热红外视频同时出现空间偏差与时间不同步时的单目标跟踪。它在两个现成单模态跟踪器输出的轨迹上做在线修正，实验衡量了误差修正和低质量观测互补所带来的收益。</p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>空间失准意味着同一目标在两种传感器里可能偏离不同的位置，时间失准意味着同一索引的两帧可能记录了目标在不同时刻的状态。两种因素叠加时，直接借用另一路的位置可能增加误差。作者把问题写成观测与状态之间的关系，重点考察跨模态轨迹能否提供纠错线索。</p><h2 id="2-核心贡献"><a href="#2-核心贡献" class="headerlink" title="2. 核心贡献"></a>2. 核心贡献</h2><ul><li>将时空失准定义为 RGB 与 TIR 轨迹之间的关联问题。</li><li>在单模态跟踪输出之上做在线联合修正，保持底层跟踪器可替换。</li><li>分别观察镜头运动补偿、跨模态修正及二者叠加的作用。</li></ul><h2 id="3-方法"><a href="#3-方法" class="headerlink" title="3. 方法"></a>3. 方法</h2><p><img src="/images/tracking/octa-sot/fig2.png" alt="原文 Fig. 2 整体架构" loading="lazy"></p><p><strong>Fig. 2。</strong> 左侧两路独立产生跟踪观测。右侧循环利用可信观测修正跨模态映射及低置信观测，并将结果带入后续状态。它与 AMNet、PMATrack 一类先对齐图像特征再融合的工作形成互补，比较时要区分对齐发生在特征层还是轨迹层。</p><h2 id="4-实验"><a href="#4-实验" class="headerlink" title="4. 实验"></a>4. 实验</h2><p><img src="/images/tracking/octa-sot/table1.png" alt="原文 Table 1 主对比" loading="lazy"></p><table><thead><tr><th>方法</th><th align="right">双模态平均 AUC</th><th align="right">平均 Precision</th><th align="right">平均 Normalized Precision</th></tr></thead><tbody><tr><td>DiMP</td><td align="right">62.95</td><td align="right">82.05</td><td align="right">79.80</td></tr><tr><td>SiamDT</td><td align="right">71.45</td><td align="right">94.63</td><td align="right">91.42</td></tr><tr><td>OCTA-SOT（手工配置）</td><td align="right">72.23</td><td align="right">94.96</td><td align="right">91.68</td></tr></tbody></table><p><strong>Table 1。</strong> 以 DiMP 为底座的前后对照能直接读出后处理收益。表中 Mean 是 RGB 与 TIR 两路指标的平均，不能与只评一侧的指标等同。以原表四舍五入的数值计算，AUC 增加 9.28 个百分点。</p><p><img src="/images/tracking/octa-sot/fig3.png" alt="原文 Fig. 3 成功率与归一化精度曲线" loading="lazy"></p><p><strong>Fig. 3。</strong> 上排对应 RGB，下排对应 TIR。成功率曲线衡量不同重叠阈值下的表现，归一化精度曲线关注中心误差。两者一起看，能区分中心更准与整个框重叠更好的情况。</p><p><img src="/images/tracking/octa-sot/table2.png" alt="原文 Table 2 消融" loading="lazy"></p><p><strong>Table 2。</strong> 平均 AUC 从 62.95 上升至 67.57（仅镜头运动估计）或 69.09（仅手工配置的联合修正）；二者叠加达到 72.23。消融支持两个环节互补，幅度仍应放在该数据集与底座内解释。</p><p><img src="/images/tracking/octa-sot/fig4.png" alt="原文 Fig. 4 昼夜定性对照" loading="lazy"></p><p><strong>Fig. 4。</strong> 昼夜两例把可见光与红外的框放在相同行列，可检查哪一路先发生漂移。案例支撑机制解读，跨场景稳定性以整体曲线为准。</p><h2 id="5-阅读结论"><a href="#5-阅读结论" class="headerlink" title="5. 阅读结论"></a>5. 阅读结论</h2><p>这篇可以放在未配准 RGBT 的轨迹层方法一组。Anti-UAV300 上的实验能说明跨模态修正在该协议内有效，跨数据集和双路同时弱观测时的表现需要额外验证。</p>]]></content>
     
     
-    <summary type="html">MambaVT 用 Vision Mamba 编码多帧 RGB–T 模板、当前搜索区域及近期历史框，同时建模长期外观和短期运动。论文在多套 RGB–T 数据上比较跟踪质量、模型大小与速度，并分析运动提示在困难场景下的效果。</summary>
+    <summary type="html">OCTA-SOT 研究可见光和热红外视频同时出现空间偏差与时间不同步时的单目标跟踪。它在两个现成单模态跟踪器输出的轨迹上做在线修正，实验衡量了误差修正和低质量观测互补所带来的收益。</summary>
     
     
     
@@ -459,7 +484,7 @@
     
     <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
     
-    <category term="Mamba" scheme="https://20020730.xyz/tags/Mamba/"/>
+    <category term="未配准" scheme="https://20020730.xyz/tags/%E6%9C%AA%E9%85%8D%E5%87%86/"/>
     
     <category term="时序建模" scheme="https://20020730.xyz/tags/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"/>
     
@@ -487,31 +512,6 @@
     <category term="模态融合" scheme="https://20020730.xyz/tags/%E6%A8%A1%E6%80%81%E8%9E%8D%E5%90%88/"/>
     
     <category term="Mamba" scheme="https://20020730.xyz/tags/Mamba/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>论文阅读｜OCTA-SOT: Online Cross-Modal Trajectory Adjustment for RGBT Anti-UAV Single Object Tracking under Spatio-Temporal Misalignment</title>
-    <link href="https://20020730.xyz/posts/a45c9e1/"/>
-    <id>https://20020730.xyz/posts/a45c9e1/</id>
-    <published>2026-12-24T00:00:00.000Z</published>
-    <updated>2026-12-24T00:00:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css"><script src="https://cdn.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="https://cdn.jsdelivr.net/npm/meting@1/dist/Meting.min.js"></script><blockquote><p>图表取自原论文，保留原文编号。</p></blockquote><h2 id="论文信息"><a href="#论文信息" class="headerlink" title="论文信息"></a>论文信息</h2><p><strong>作者</strong> · Xiaokang Liu, Qi Jia, Jinrui Wang, Chengzhou Li, Yu Liu, Weimin Wang</p><p><strong>Venue</strong> · Springer 2026</p><ul><li><a href="https://doi.org/10.1007/978-3-032-37335-9_17">论文出版页</a></li></ul><p>OCTA-SOT 研究可见光和热红外视频同时出现空间偏差与时间不同步时的单目标跟踪。它在两个现成单模态跟踪器输出的轨迹上做在线修正，实验衡量了误差修正和低质量观测互补所带来的收益。</p><span id="more"></span><h2 id="1-研究动机"><a href="#1-研究动机" class="headerlink" title="1. 研究动机"></a>1. 研究动机</h2><p>空间失准意味着同一目标在两种传感器里可能偏离不同的位置，时间失准意味着同一索引的两帧可能记录了目标在不同时刻的状态。两种因素叠加时，直接借用另一路的位置可能增加误差。作者把问题写成观测与状态之间的关系，重点考察跨模态轨迹能否提供纠错线索。</p><h2 id="2-核心贡献"><a href="#2-核心贡献" class="headerlink" title="2. 核心贡献"></a>2. 核心贡献</h2><ul><li>将时空失准定义为 RGB 与 TIR 轨迹之间的关联问题。</li><li>在单模态跟踪输出之上做在线联合修正，保持底层跟踪器可替换。</li><li>分别观察镜头运动补偿、跨模态修正及二者叠加的作用。</li></ul><h2 id="3-方法"><a href="#3-方法" class="headerlink" title="3. 方法"></a>3. 方法</h2><p><img src="/images/tracking/octa-sot/fig2.png" alt="原文 Fig. 2 整体架构" loading="lazy"></p><p><strong>Fig. 2。</strong> 左侧两路独立产生跟踪观测。右侧循环利用可信观测修正跨模态映射及低置信观测，并将结果带入后续状态。它与 AMNet、PMATrack 一类先对齐图像特征再融合的工作形成互补，比较时要区分对齐发生在特征层还是轨迹层。</p><h2 id="4-实验"><a href="#4-实验" class="headerlink" title="4. 实验"></a>4. 实验</h2><p><img src="/images/tracking/octa-sot/table1.png" alt="原文 Table 1 主对比" loading="lazy"></p><table><thead><tr><th>方法</th><th align="right">双模态平均 AUC</th><th align="right">平均 Precision</th><th align="right">平均 Normalized Precision</th></tr></thead><tbody><tr><td>DiMP</td><td align="right">62.95</td><td align="right">82.05</td><td align="right">79.80</td></tr><tr><td>SiamDT</td><td align="right">71.45</td><td align="right">94.63</td><td align="right">91.42</td></tr><tr><td>OCTA-SOT（手工配置）</td><td align="right">72.23</td><td align="right">94.96</td><td align="right">91.68</td></tr></tbody></table><p><strong>Table 1。</strong> 以 DiMP 为底座的前后对照能直接读出后处理收益。表中 Mean 是 RGB 与 TIR 两路指标的平均，不能与只评一侧的指标等同。以原表四舍五入的数值计算，AUC 增加 9.28 个百分点。</p><p><img src="/images/tracking/octa-sot/fig3.png" alt="原文 Fig. 3 成功率与归一化精度曲线" loading="lazy"></p><p><strong>Fig. 3。</strong> 上排对应 RGB，下排对应 TIR。成功率曲线衡量不同重叠阈值下的表现，归一化精度曲线关注中心误差。两者一起看，能区分中心更准与整个框重叠更好的情况。</p><p><img src="/images/tracking/octa-sot/table2.png" alt="原文 Table 2 消融" loading="lazy"></p><p><strong>Table 2。</strong> 平均 AUC 从 62.95 上升至 67.57（仅镜头运动估计）或 69.09（仅手工配置的联合修正）；二者叠加达到 72.23。消融支持两个环节互补，幅度仍应放在该数据集与底座内解释。</p><p><img src="/images/tracking/octa-sot/fig4.png" alt="原文 Fig. 4 昼夜定性对照" loading="lazy"></p><p><strong>Fig. 4。</strong> 昼夜两例把可见光与红外的框放在相同行列，可检查哪一路先发生漂移。案例支撑机制解读，跨场景稳定性以整体曲线为准。</p><h2 id="5-阅读结论"><a href="#5-阅读结论" class="headerlink" title="5. 阅读结论"></a>5. 阅读结论</h2><p>这篇可以放在未配准 RGBT 的轨迹层方法一组。Anti-UAV300 上的实验能说明跨模态修正在该协议内有效，跨数据集和双路同时弱观测时的表现需要额外验证。</p>]]></content>
-    
-    
-    <summary type="html">OCTA-SOT 研究可见光和热红外视频同时出现空间偏差与时间不同步时的单目标跟踪。它在两个现成单模态跟踪器输出的轨迹上做在线修正，实验衡量了误差修正和低质量观测互补所带来的收益。</summary>
-    
-    
-    
-    <category term="视觉目标跟踪" scheme="https://20020730.xyz/categories/%E8%A7%86%E8%A7%89%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/"/>
-    
-    
-    <category term="RGBT" scheme="https://20020730.xyz/tags/RGBT/"/>
-    
-    <category term="未配准" scheme="https://20020730.xyz/tags/%E6%9C%AA%E9%85%8D%E5%87%86/"/>
-    
-    <category term="时序建模" scheme="https://20020730.xyz/tags/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"/>
     
   </entry>
   
